@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabinet Multi-Gauge Guide</title>
+<meta name="claude:search" content="An animated, step-by-step guide to a 3D-printed cabinet maker's gauge. Each scene shows one feature in use: the reference fence, hinge cup marks, shelf-pin row, door and drawer gap spacers, panel edge slots, confirmat face marks, handle hole spacing and the hang hole. Playback controls, a scrubber and clickable steps, on a workbench-coloured stage with a yellow gauge. Also a reference table of all dimensions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday workshop instruction: clear, practical, a bit of craft
+   IDEA a printed jig-maker's instruction sheet: the yellow tool shown working on real panels
+   PICTURE large animated stage, the gauge drawn to scale in mm, moving over doors, sides, fronts
+   COLOUR yellow PLA leads, workbench plywood stage, white melamine panels, awl-red marks
+   TYPE Archivo for titles, Inter for text
+   LAYOUT laptop: stage left 63%, steps right; phone: title, stage, controls, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131416);--ink:light-dark(#17181a,#eeece8);--mut:light-dark(#5f5c56,#aaa69e);--bench:light-dark(#ece4d4,#27241f);--line:light-dark(#d8d0bf,#3b3731);--pla:#ffb703;--pe:#9a6a00;--pf:#de8a00;--l2:#ffe395;--l3:#ffcf52;--en:#6b4700;--mel:light-dark(#fdfdfb,#e6e3dc);--mels:#a39d90;--ebc:#8c8577;--mk:#d62a1e;--hole:light-dark(#3b3732,#0d0c0b);--steel:#a5abb3;--chip:light-dark(#f3efe6,#1f1e1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{background:var(--pla);color:#17130a;padding-bottom:18px}
+.top .in,.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.6vw,50px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:62ch;font-size:17px}
+h2{font:800 clamp(24px,2.6vw,30px)/1.1 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);background:var(--pla);scrollbar-width:thin}
+.chips button{flex:none;font:600 15px Inter,sans-serif;border:1.5px solid #17130a;background:transparent;color:#17130a;border-radius:22px;padding:0 16px;height:44px;cursor:pointer}
+.chips button[aria-current=true]{background:#17130a;color:var(--pla)}
+.chips button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible,#steps button:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.stage{background:var(--bench);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.fig{position:relative;height:clamp(250px,40vw,540px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.ctl button.pp{background:var(--ink);color:var(--bg)}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.ctl input[type=range]{flex:1 1 140px;accent-color:var(--mk);height:44px}
+.ctl label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);white-space:nowrap}
+.ctl label input{width:20px;height:20px;accent-color:var(--mk)}
+.time{font:600 14px Inter;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.cap h2{margin-bottom:4px}
+.cap .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;width:100%;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;font-size:16px;line-height:1.45}
+#steps button:hover{background:var(--chip)}
+#steps .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font:700 13px Inter;color:var(--mut)}
+#steps li.done .n{background:var(--mut);color:var(--bg)}
+#steps li.now button{background:var(--chip);border-color:var(--line)}
+#steps li.now .n{background:var(--mk);border-color:var(--mk);color:#fff}
+#steps li:not(.now):not(.done) button{color:var(--mut)}
+.a{animation:var(--n) var(--l) cubic-bezier(.3,.7,.2,1) var(--d) var(--i,1) both;transform-box:fill-box;transform-origin:center}
+#sv.paused .a{animation-play-state:paused}
+@keyframes fade{from{opacity:0}}
+@keyframes in{from{opacity:0;transform:translate(var(--x,0px),var(--y,0px))}}
+@keyframes sl{from{transform:translate(var(--x,0px),var(--y,0px))}}
+@keyframes mv{to{transform:translate(var(--x,0px),var(--y,0px))}}
+@keyframes out{to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.6)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+@keyframes blink{50%{opacity:.12}}
+@keyframes flash{0%{opacity:0}15%,75%{opacity:1}100%{opacity:.25}}
+@keyframes swing{0%{transform:rotate(16deg)}30%{transform:rotate(-9deg)}60%{transform:rotate(4deg)}100%{transform:rotate(0deg)}}
+.pl{fill:var(--pla);stroke:var(--pe);stroke-width:.35}
+.fe{fill:var(--pf)}
+.l2{fill:var(--l2)}
+.l3{fill:var(--l3)}
+.step{stroke:var(--pe);stroke-width:.3;fill:none}
+.eng{fill:var(--en);font-family:Inter,sans-serif;font-weight:700;text-anchor:middle}
+.mel{fill:var(--mel);stroke:var(--mels);stroke-width:.4}
+.eb{stroke:var(--ebc);stroke-width:1.4}
+.core{fill:url(#pb);stroke:var(--mels);stroke-width:.4}
+.mk{fill:var(--mk)}
+.hl{fill:none;stroke:var(--mk);stroke-width:.9;stroke-dasharray:2.2 1.4}
+.dm{stroke:var(--ink);stroke-width:.45;fill:none}
+.pen{stroke:var(--mk);stroke-width:.7;fill:none}
+.hole{fill:var(--hole)}
+.steel{fill:var(--steel);stroke:#5b6068;stroke-width:.3}
+.lb{fill:var(--ink);font-family:Inter,sans-serif;font-weight:600;paint-order:stroke;stroke:var(--bench);stroke-width:.28em;stroke-linejoin:round}
+.bd circle{fill:var(--ink)}
+.bd text{fill:var(--bench);font:700 5.4px Inter,sans-serif;text-anchor:middle}
+.ref{border-top:1px solid var(--line);margin-top:8px}
+.refg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.good li{margin-bottom:10px}
+.good{padding-left:20px;margin:0}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+@media(max-width:900px){.main,.refg{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(230px,62vw,460px)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right;white-space:normal}.stack td::before{content:attr(data-l);font-weight:600;text-align:left;color:var(--mut)}.stack td:first-child{font-size:16px}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:reduce){.a{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>Cabinet Multi-Gauge: how to use every part</h1>
+<p>Each scene shows one feature of the gauge at work, step by step. Press play, or click any step to jump to it. Arrow keys switch scenes.</p>
+</div></header>
+<nav class="chips" id="chips" aria-label="Scenes"></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<main class="band"><div class="wrap main">
+<div class="stage">
+<div class="fig"><svg id="sv" role="img" aria-label="Animated drawing of the gauge in use"></svg></div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM17 3v14L7 10z"/></svg></button>
+<button id="play" class="pp" aria-label="Play"><svg viewBox="0 0 20 20"><path id="pi" d="M5 3l12 7-12 7z"/></svg></button>
+<button id="next" aria-label="Next scene"><svg viewBox="0 0 20 20"><path d="M14 3h2v14h-2zM3 3v14l10-7z"/></svg></button>
+<input type="range" id="scrub" min="0" max="10" step="0.05" value="0" aria-label="Position in this scene">
+<span class="time" id="time">0.0 s</span>
+<label><input type="checkbox" id="auto" checked>Play all scenes</label>
+</div>
+</div>
+<aside class="cap" aria-live="polite">
+<h2 id="st">Overview</h2>
+<p class="sub" id="ss"></p>
+<ol id="steps"></ol>
+</aside>
+</div></main>
+
+<section class="band ref"><div class="wrap refg">
+<div>
+<h2>All the numbers on the gauge</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>Values</th><th>Measured from</th><th>Use it with</th></tr></thead>
+<tbody>
+<tr><td>Fence</td><td>inside face = 0</td><td>panel edge</td><td>every edge-referenced mark</td></tr>
+<tr><td>Face marks</td><td>8 / 9 / 9.5 mm (Ø2 holes)</td><td>fence</td><td>confirmat Ø7 face holes, dowels</td></tr>
+<tr><td>Hinge marks</td><td>K 3 / 4 / 5 / 6 → centre 20.5–23.5 mm</td><td>fence</td><td>35 mm Forstner bit</td></tr>
+<tr><td>Ø35 circle</td><td>cup outline at K 5</td><td>fence</td><td>checking cup position</td></tr>
+<tr><td>Shelf-pin row</td><td>37 setback, 32 pitch, Ø5.3 holes</td><td>fence</td><td>5 mm bit with depth stop</td></tr>
+<tr><td>Handle holes</td><td>96 / 128 / 160 c-c, Ø3.5</td><td>centre V-notches</td><td>awl, then 4–5 mm bit</td></tr>
+<tr><td>Gap lips</td><td>2 / 3 / 4 mm, 15 mm deep</td><td>own faces</td><td>door and drawer reveals</td></tr>
+<tr><td>Edge slots</td><td>16.3 / 18.3 / 19.3 wide, V at centre</td><td>both faces</td><td>Ø5 confirmat or Ø8 dowel in edges</td></tr>
+<tr><td>Hang hole</td><td>Ø6</td><td>–</td><td>a nail or pegboard hook</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>Good to know</h2>
+<ul class="good">
+<li>The holes are for marking, not for drilling through. Mark with an awl or a 0.5 mm pencil, lift the gauge, then drill. A spinning bit wears PLA quickly.</li>
+<li>Always reference from the same edge on parts that must match, such as both sides of a cabinet.</li>
+<li>Check a fresh print with a caliper. FDM holes often come out 0.1–0.2 mm small; the slots carry 0.3 mm clearance for that reason.</li>
+<li>Every size is a parameter in the Fusion model, so a different board thickness or handle spacing is a quick change and a reprint.</li>
+</ul>
+<p class="note">The drawings are to scale in millimetres but simplified: engraving and the fence underneath are shown schematically.</p>
+</div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const HOLES=[[10,30,3],[20,30,1.75],[36,30,1.75],[52,30,1.75],[148,30,1.75],[164,30,1.75],[180,30,1.75],[100,30,1],[26,40,2.65],[58,40,2.65],[90,40,2.65],[122,40,2.65],[62,23.5,1],[68,24.5,1],[74,25.5,1],[80,26.5,1],[25,11,1],[33,12,1],[41,12.5,1]];
+let O='M6 0L97 0L100 1L103 0L194 0A6 6 0 0 1 200 6L200 54A6 6 0 0 1 194 60';
+for(const [c,w] of [[172,19.3],[147,18.3],[124,16.3]]){const a=c+w/2,b=c-w/2;O+=`L${a} 60L${a} 52L${c+1.5} 52L${c} 50.5L${c-1.5} 52L${b} 52L${b} 60`}
+O+='L103 60L100 59L97 60L6 60A6 6 0 0 1 0 54L0 6A6 6 0 0 1 6 0Z';
+const BODY=O+HOLES.map(h=>C(...h)).join('');
+const base=`<path class="pl" d="${BODY}" fill-rule="evenodd"/><g clip-path="url(#gc)"><rect class="l2" x="0" y="45" width="60" height="15"/><rect class="l3" x="64" y="45" width="47" height="15"/></g><path class="step" d="M0 45H60M64 45H111"/><rect class="fe" x="6" y="0" width="91" height="3"/><rect class="fe" x="103" y="0" width="82" height="3"/>`;
+const t=(x,y,s,f=3)=>`<text x="${x}" y="${y}" font-size="${f}">${s}</text>`;
+const ENG=`<g class="eng">${t(42,43,'2 mm')}${t(74,43,'3 mm')}${t(192.5,48,'4 mm',2.8)}${t(56,22.8,'K',2.6)}${[[62,23.5,3],[68,24.5,4],[74,25.5,5],[80,26.5,6]].map(([x,y,k])=>t(x,y-2,k,2.4)).join('')}${t(74,13,'Ø35',2.8)}${[[20,160],[36,128],[52,96],[148,96],[164,128],[180,160]].map(([x,v])=>t(x,36.2,v,2.6)).join('')}${t(143,41,'37 / 32 / Ø5',2.8)}${[[124,16],[147,18],[172,19]].map(([x,v])=>t(x,48.6,v,2.8)).join('')}${[[25,16],[33,18],[41,19]].map(([x,v])=>t(x,7.6,v,2.4)).join('')}${t(160,16,'CABINET',4.2)}${t(160,21.5,'MULTI-GAUGE',4.2)}</g>`;
+$('defs').innerHTML=`<clipPath id="gc"><path d="${O}"/></clipPath>
+<pattern id="pb" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d9b98c"/><circle cx="1" cy="1.5" r=".6" fill="#b48f5f"/><circle cx="4" cy="4" r=".5" fill="#c4a072"/><circle cx="4.6" cy="1" r=".35" fill="#a07c4e"/><circle cx="1.8" cy="4.8" r=".4" fill="#a07c4e"/></pattern>
+<radialGradient id="cup"><stop offset="0" stop-color="#5a544b"/><stop offset="1" stop-color="#2e2a25"/></radialGradient>
+<symbol id="g" overflow="visible">${base}${ENG}</symbol><symbol id="gk" overflow="visible">${base}</symbol>`;
+
+let OFF=0;
+const A=(n,d,l,inner,v='')=>`<g class="a" style="--n:${n};--d:${(d-OFF).toFixed(3)}s;--l:${l}s;${v}">${inner}</g>`;
+const G=(x,y,id='g')=>`<use href="#${id}" x="${x}" y="${y}"/>`;
+const lb=(x,y,s,a='start')=>`<text class="lb" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const dot=(x,y,d,r=1.4)=>A('pop',d,.45,`<circle class="mk" cx="${x}" cy="${y}" r="${r}"/>`);
+const ring=(x,y,r,d,i=3)=>A('fade',d,.3,A('blink',d+.3,.7,`<circle class="hl" cx="${x}" cy="${y}" r="${r}"/>`,`--i:${i}`));
+const box=(x,y,w,h,d,i=3)=>A('fade',d,.3,A('blink',d+.3,.7,`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`,`--i:${i}`));
+const line=(x1,y1,x2,y2,c='pen')=>`<path class="${c}" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+const drawn=(d,l,x1,y1,x2,y2,c='pen')=>{const len=Math.hypot(x2-x1,y2-y1);return A('draw',d,l,line(x1,y1,x2,y2,c),`--len:${len};stroke-dasharray:${len}`)};
+const dimH=(x1,x2,y,s,d)=>A('fade',d,.5,`<path class="dm" d="M${x1} ${y}H${x2}M${x1} ${y-2}v4M${x2} ${y-2}v4"/>`+lb((x1+x2)/2,y-2.5,s,'middle'));
+const dimV=(x,y1,y2,s,d,side=1)=>A('fade',d,.5,`<path class="dm" d="M${x} ${y1}V${y2}M${x-2} ${y1}h4M${x-2} ${y2}h4"/>`+lb(x+side*3,(y1+y2)/2+2,s,side>0?'start':'end'));
+const panel=(x,y,w,h,edge)=>`<rect class="mel" x="${x}" y="${y}" width="${w}" height="${h}"/>`+(edge==='t'?line(x,y+.7,x+w,y+.7,'eb'):'');
+const badge=(x,y,n,d)=>A('pop',d,.45,`<g class="bd"><circle cx="${x}" cy="${y}" r="4.6"/><text x="${x}" y="${y+1.9}">${n}</text></g>`);
+
+const SC=[
+{id:'overview',name:'Overview',sub:'Eight features on one 200 × 60 × 4 mm plate.',vb:'-22 -22 246 102',fs:5,dur:16,
+steps:[[.8,'Fence: the rib under one long edge. Hook it on a panel edge; distances across the gauge are measured from it.'],[2.5,'Face marks: 8, 9 and 9.5 mm from the edge, for confirmat and dowel holes in a panel face.'],[4.2,'Hinge marks: cup centres for K 3, 4, 5 and 6, plus a 35 mm circle.'],[5.9,'Shelf-pin row: 37 mm from the edge, 32 mm apart.'],[7.6,'Handle holes: 96, 128 and 160 mm pairs, centred on the V-notches.'],[9.3,'Gap spacers: 2, 3 and 4 mm lips along the other long edge.'],[11,'Edge slots: 16, 18 and 19 mm, with a V on each centre line.'],[12.7,'Hang hole: 6 mm, for storing it on a nail.']],
+svg(){const z=[`<rect class="hl" x="5" y="-1.5" width="181" height="6" rx="2"/>`,`<rect class="hl" x="20" y="4.5" width="26" height="10.5" rx="2"/>`,`<circle class="hl" cx="74" cy="25.5" r="19.5"/>`,`<rect class="hl" x="21" y="35" width="106" height="10" rx="2"/>`,`<rect class="hl" x="14" y="26" width="172" height="12" rx="2"/>`,`<path class="hl" d="M-1 44h113v17h-113zM184 44h17v17h-17z"/>`,`<rect class="hl" x="113" y="44.5" width="70" height="16.5" rx="2"/>`,`<circle class="hl" cx="10" cy="30" r="5"/>`];
+const b=[[150,-13],[33,-13],[74,-13],[-14,41],[105,-13],[56,71],[147,71],[-14,28]];
+return A('in',0,.9,G(0,0),'--y:12px')+z.map((s,i)=>A('flash',.8+i*1.7,1.7,s)+badge(b[i][0],b[i][1],i+1,.8+i*1.7)).join('')}},
+
+{id:'fence',name:'1 · Fence',sub:'The zero line for every mark measured from a panel edge.',vb:'0 18 200 80',fs:5,dur:9.5,
+steps:[[.3,'Hook the fence (the rib under the long edge) over the panel’s edge, then lay the plate flat on the face.'],[2.2,'The inside face of the fence is the zero line. It sits against the edge, edge banding included.'],[3.6,'Every distance measured across the gauge starts here: 9 mm face marks, 22.5 mm hinge centre (K 5), 37 mm shelf-pin setback.'],[6.2,'Keep light pressure towards the edge while you mark. If the fence rocks on a lump of glue or a chip, the mark moves too.']],
+svg(){return `<rect class="core" x="41" y="60" width="165" height="18"/><rect class="mel" x="41" y="60" width="165" height="1"/><rect class="mel" x="41" y="77" width="165" height="1"/><rect x="40" y="60" width="1.3" height="18" fill="var(--ebc)"/>`+lb(118,90,'panel, seen in section')+
+A('in',.3,1.4,`<rect class="pl" x="37" y="56" width="60" height="4"/><rect class="pl" x="37" y="56" width="3" height="10"/>`,'--x:-45px;--y:-25px')+
+A('fade',2.2,.5,lb(34,64,'fence','end')+lb(100,53,'plate on the face')+lb(34,74,'edge','end'))+
+drawn(2.2,.8,40,28,40,86)+A('fade',2.6,.4,lb(42,31,'zero'))+
+[[9,'9'],[22.5,'22.5'],[37,'37']].map(([v,s],i)=>A('fade',3.6+i*.7,.5,`<path class="dm" d="M${40+v} 45V56" stroke-dasharray="1 1"/>`+lb(40+v,43,s,'middle'))).join('')+
+dimH(40,77,48,'',5.8)}},
+
+{id:'hinges',name:'2 · Hinge cups',sub:'Find the centre of a 35 mm hinge cup on a door.',vb:'0 8 240 112',fs:5.5,dur:12,
+steps:[[.3,'Lay the door inside face up. Hook the fence on the hinge edge at the height where the hinge goes (often 80–120 mm from the top and bottom).'],[2,'Find K on your hinge’s data sheet: the distance from the door edge to the edge of the 35 mm cup. It depends on the hinge and on how much the door overlaps the cabinet. The gauge has marks for K 3, 4, 5 and 6.'],[3.6,'Push an awl through the mark for your K. Here K = 5, so the centre lands 5 + 17.5 = 22.5 mm from the edge.'],[6.6,'Lift the gauge. The engraved 35 mm circle (drawn around the K 5 mark) has already shown you where the cup will sit.'],[8,'Drill the cup with a 35 mm Forstner bit centred on the mark, usually 12–13 mm deep (check the hinge sheet). A drill stand keeps it square.']],
+svg(){return panel(10,25,240,100,'t')+lb(232,116,'door, inside face','end')+lb(232,20,'hinge edge','end')+
+A('out',6.2,.6,A('in',.3,1.2,G(20,22),'--y:-40px'))+box(78,43,26,8,2)+dot(94,47.5,3.6)+A('fade',3.6,.4,lb(116,52,'K 5'))+
+A('fade',6.8,.6,`<circle cx="94" cy="47.5" r="17.5" fill="none" stroke="var(--mk)" stroke-width=".6" stroke-dasharray="2 1.2"/>`)+
+A('pop',8,.6,`<circle cx="94" cy="47.5" r="17.5" fill="url(#cup)"/><circle cx="94" cy="47.5" r="1.4" fill="var(--mk)"/>`)+
+dimV(116,25,30,'K = 5 to the cup edge',8.9)+dimV(226,25,47.5,'22.5 to the centre',9.5,-1)}},
+
+{id:'shelf-pins',name:'3 · Shelf pins',sub:'A row of 5 mm holes at the standard 37 / 32 spacing.',vb:'0 6 340 120',fs:7,dur:13.5,
+steps:[[.3,'Hook the fence on the front edge of the cabinet side. The row sits 37 mm back from that edge, the standard “System 32” setback.'],[2.2,'Mark the four holes with an awl. They are 32 mm apart.'],[4.2,'Slide the gauge along until its first hole sits over your last mark. That carries the 32 mm pitch on without measuring.'],[5.6,'Mark three new holes and repeat to the end. Do the back row the same way, with the fence on the back edge.'],[10.4,'Drill 5 mm at each mark with a depth stop, usually 10–12 mm deep in 18 mm board, so you never come out through the outside face.'],[11.6,'Start from the same end on both sides of the cabinet, or the shelves will rock.']],
+svg(){const m1=[36,68,100,132],m2=[164,196,228],m3=[260,292,324];
+return panel(0,20,340,106,'t')+lb(4,15,'front edge')+lb(334,120,'cabinet side, inside face','end')+
+A('out',10,.5,A('in',.3,1,A('mv',4.2,1.2,A('mv',7.4,1.2,G(10,17),'--x:96px'),'--x:96px'),'--y:-35px'))+
+m1.map((x,i)=>dot(x,57,2.2+i*.25)).join('')+m2.map((x,i)=>dot(x,57,5.6+i*.25)).join('')+m3.map((x,i)=>dot(x,57,8.8+i*.25)).join('')+
+[...m1,...m2,...m3].map((x,i)=>A('pop',10.4+i*.07,.4,`<circle class="hole" cx="${x}" cy="57" r="2.5"/>`)).join('')+
+dimV(20,20,57,'37',11.6,-1)+A('fade',11.6,.5,line(20,57,33,57,'dm'))+dimH(36,68,68,'32',12)}},
+
+{id:'gaps',name:'4 · Gap spacers',sub:'Equal reveals between doors and drawer fronts.',vb:'0 0 150 64',fs:3.6,dur:11.5,
+steps:[[.3,'Top view: two fronts with the gauge standing on edge between them. The thin lip goes into the gap; the full-thickness plate stops it 15 mm deep.'],[1.4,'2 mm lip (the first 60 mm of the edge): push the next front against it for a 2 mm gap, typical between drawer fronts.'],[4,'3 mm lip (the next 47 mm): the usual gap for doors, and between a door and a drawer.'],[6.6,'4 mm (the full-thickness end past the fence): for tall or heavy doors, or old cabinets that are out of square.'],[8.8,'Each lip is long, so you can hold it anywhere along the joint, including the middle of a long drawer front, not only at the corners. Fix the front, then pull the gauge out.']],
+svg(){return [2,3,4].map((g,k)=>{const c=k*50,d=1.4+k*2.6;return `<rect class="core" x="${c+2}" y="30" width="20" height="18"/><rect class="mel" x="${c+2}" y="30" width="20" height="1"/>`+
+A('in',d-.6,.8,`<rect class="pl" x="${c+22}" y="6" width="4" height="24"/><rect class="pl" x="${c+22}" y="30" width="${g}" height="15"/>`,'--y:-18px')+
+A('in',d+.4,1,`<rect class="core" x="${c+22+g}" y="30" width="${26-g}" height="18"/><rect class="mel" x="${c+22+g}" y="30" width="${26-g}" height="1"/>`,`--x:${14-g}px`)+
+A('fade',d+1.4,.5,lb(c+24,56,g+' mm gap','middle'))}).join('')+lb(12,27,'front','middle')+lb(40,4.5,'gauge on edge','middle')}},
+
+{id:'edge-slots',name:'5 · Edge slots',sub:'Find the centre of a panel’s edge, and check its thickness.',vb:'10 8 210 112',fs:6,dur:9.5,
+steps:[[.3,'The three slots are 16, 18 and 19 mm, the common chipboard (PAL) and MDF thicknesses, each 0.3 mm oversize so they slide on without play.'],[1.4,'Drop the matching slot over the panel’s edge. If it won’t go on, or it rattles, it is the wrong slot or the board isn’t the thickness you think: it doubles as a thickness check.'],[2.6,'The small V in the bottom of the slot sits exactly on the board’s centre line.'],[3.2,'Mark through the V with a sharp pencil or an awl.'],[5.4,'The mark is half the thickness from each face: 8, 9 or 9.5 mm.'],[6.6,'Drill there for the screw that joins this panel to the next: 5 mm and about 50 mm deep for a confirmat, or 8 mm for a dowel.']],
+svg(){return A('mv',4.2,1,G(10,10),'--y:-28px')+
+A('sl',.3,1.2,`<rect class="core" x="148" y="62" width="18" height="60"/><rect class="mel" x="148" y="62" width="1" height="60"/><rect class="mel" x="165" y="62" width="1" height="60"/>`,'--y:45px')+
+A('fade',1.4,.5,lb(143,112,'panel end, 18 mm','end'))+ring(157,61,3.4,2.6)+dot(157,62.5,3.2,1.2)+
+dimH(148,157,55,'9',5.4)+dimH(157,166,55,'9',5.6)+
+A('fade',6.6,.6,`<rect x="154.5" y="62" width="5" height="50" fill="var(--hole)" opacity=".75"/>`+lb(143,95,'Ø5 × 50 for a confirmat','end'))}},
+
+{id:'confirmat',name:'6 · Confirmat marks',sub:'Mark the face hole so the screw runs down the centre of the other panel.',vb:'0 6 260 170',fs:6,dur:12.5,
+steps:[[.3,'The three small holes near the fence sit at half-thickness from the edge: 8, 9 and 9.5 mm, for 16, 18 and 19 mm boards.'],[1.4,'Hook the fence on the end of the panel the screw goes through. Pick the hole for the thickness of the other panel, the one whose edge takes the screw.'],[2.4,'Mark with an awl, slide the gauge along and mark the next screw (about 50 mm in from each side, then every 150–250 mm).'],[6.6,'Each mark now sits exactly over the middle of the mating panel’s edge.'],[7.4,'Drill the face 7 mm straight through.'],[8.2,'The edge gets a 5 mm pilot about 50 mm deep, centred with the matching edge slot. A stepped confirmat bit does both in one pass once the panels are clamped.'],[9.4,'Drive a 7 × 50 confirmat. Both holes come from the same half-thickness, so the screw runs down the centre of the edge and won’t burst out of a face.']],
+svg(){return panel(0,25,260,55,'t')+lb(255,74,'top panel, face up','end')+
+A('out',6.2,.5,A('in',.3,1,A('mv',3.6,1,G(30,22),'--x:130px'),'--y:-30px'))+box(59,30,8,8,1.4,2)+dot(63,34,2.4)+dot(193,34,4.8)+dimV(75,25,34,'9',6.6)+
+`<rect class="core" x="40" y="100" width="215" height="18"/><rect class="core" x="40" y="118" width="18" height="57"/>`+lb(62,96,'section through the joint')+
+A('fade',7.4,.5,`<path class="hole" d="M45.5 100h7v18h-7z"/>`+lb(62,111,'Ø7 through, 9 mm from the end'))+
+A('fade',8.2,.5,`<path class="hole" d="M46.5 118h5v46h-5z" opacity=".8"/>`+lb(64,140,'Ø5 pilot in the edge'))+
+A('in',9.4,1.4,`<path class="steel" d="M43.5 100h11l-2 4v46l-3.5 3-3.5-3v-46z"/>${[110,116,122,128,134,140,146].map(y=>`<path d="M45.5 ${y}h7" stroke="#5b6068" stroke-width=".5"/>`).join('')}`,'--y:-60px')+
+A('fade',10.6,.5,lb(64,152,'confirmat 7 × 50'))}},
+
+{id:'handles',name:'7 · Handles',sub:'Centred handle holes at 96, 128 or 160 mm.',vb:'0 5 320 145',fs:7,dur:11.5,
+steps:[[.3,'Draw a vertical centre line on the front and a horizontal line at the handle height.'],[2,'Flip the gauge so the fence points up: it then lies flat anywhere on the front, and the holes are symmetrical so nothing changes. (Or hook the fence on the top edge: the holes then land 27 mm down.)'],[3.4,'Line up both V-notches on the vertical line and sight the horizontal line through the row of holes. The small centre hole sits on the crossing.'],[4.8,'Pick the pair for your handle’s screw spacing, centre to centre: 96, 128 or 160 mm. Here 128.'],[5.8,'Mark through both 3.5 mm holes with an awl.'],[7.8,'Lift the gauge: the marks are 128 mm apart and exactly centred.'],[8.6,'Drill 4–5 mm through for M4 handle screws, with scrap clamped behind to stop breakout. For a single knob, use the centre hole.']],
+svg(){return panel(10,10,300,135)+lb(304,139,'drawer front','end')+drawn(.3,1,160,14,160,141)+drawn(1,1.2,14,55,306,55)+
+A('out',7.3,.5,A('in',2,1.2,`<use href="#gk" transform="translate(60 85) scale(1 -1)"/>`,'--y:-60px'))+ring(160,25,3.2,3.4)+ring(160,85,3.2,3.4)+ring(96,55,3.6,4.8)+ring(224,55,3.6,4.8)+
+dot(96,55,5.8)+dot(224,55,6)+dimH(96,224,74,'128',7.8)+
+A('fade',8.6,.7,`<rect class="steel" x="86" y="49" width="148" height="12" rx="6"/>`)}},
+
+{id:'storage',name:'8 · Hang hole',sub:'Storing and looking after the gauge.',vb:'0 0 260 232',fs:8,dur:7,
+steps:[[.3,'The 6 mm hole at the end hangs the gauge on a nail or pegboard hook, flat against the wall, so the lips and slots don’t get bent or chipped.'],[2.4,'PLA softens at about 55–60 °C. Keep it out of a hot van or off a radiator: a warped gauge gives wrong marks.'],[4,'Now and then check the lips and slots with a caliper. If wear opens them up, print a fresh one.']],
+svg(){return A('swing',.3,2.8,`<use href="#g" transform="translate(130 20) rotate(90) translate(-10 -30)"/>`,'transform-box:view-box;transform-origin:130px 20px')+`<circle cx="130" cy="20" r="2.2" fill="var(--hole)"/>`+A('fade',2,.5,lb(146,14,'6 mm hang hole'))}}
+];
+
+const sv=$('sv'),stepsEl=$('steps'),scrub=$('scrub');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,tm=0,playing=!reduce,lastStep=-1;
+$('chips').innerHTML=SC.map((s,i)=>`<button data-i="${i}">${s.name}</button>`).join('');
+function render(){const S=SC[cur];OFF=tm;sv.setAttribute('viewBox',S.vb);sv.innerHTML=`<g style="font-size:${S.fs}px">${S.svg()}</g>`;sv.classList.toggle('paused',!playing);lastStep=-1;sync()}
+function go(i,keep){cur=(i+SC.length)%SC.length;const S=SC[cur];tm=reduce&&!keep?S.dur:0;
+ $('st').textContent=S.name.replace(/^\d+ · /,'');$('ss').textContent=S.sub;
+ stepsEl.innerHTML=S.steps.map((s,k)=>`<li><button data-t="${s[0]}"><span class="n">${k+1}</span><span>${s[1]}</span></button></li>`).join('');
+ scrub.max=S.dur;
+ for(const b of $('chips').children)b.setAttribute('aria-current',b.dataset.i==cur);
+ $('chips').children[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+ try{history.replaceState(null,'','#'+S.id)}catch(e){}
+ render()}
+function sync(){const S=SC[cur];let k=-1;S.steps.forEach((s,j)=>{if(tm>=s[0]-.05)k=j});
+ if(k!==lastStep){lastStep=k;[...stepsEl.children].forEach((li,j)=>{li.className=j<k?'done':j===k?'now':''})}
+ scrub.value=tm;$('time').textContent=tm.toFixed(1)+' s / '+S.dur.toFixed(0)+' s'}
+function setPlay(p){playing=p;sv.classList.toggle('paused',!p);$('pi').setAttribute('d',p?'M5 3h3.5v14H5zM11.5 3H15v14h-3.5z':'M5 3l12 7-12 7z');$('play').setAttribute('aria-label',p?'Pause':'Play')}
+let last=performance.now();
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(playing){tm+=dt;const S=SC[cur];if(tm>=S.dur+1.2){if($('auto').checked&&cur<SC.length-1)go(cur+1);else{tm=S.dur;setPlay(false);render()}}sync()}
+ requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(!playing&&tm>=SC[cur].dur){tm=0;setPlay(true);render()}else setPlay(!playing)};
+$('prev').onclick=()=>go(cur-1);
+$('next').onclick=()=>go(cur+1);
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+stepsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;tm=+b.dataset.t;render()};
+scrub.oninput=()=>{tm=+scrub.value;render()};
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('play').click()}});
+const start=SC.findIndex(s=>'#'+s.id===location.hash);
+setPlay(playing);go(start<0?0:start);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
